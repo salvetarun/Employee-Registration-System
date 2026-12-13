@@ -1,0 +1,109 @@
+﻿@model IEnumerable<EmpRegistrationForm.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">Employee Management</h2>
+    
+    <div class="row mt-4 mb-4">
+
+        <!-- Total Employees -->
+        <div class="col-md-4">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body">
+                    <h5>Total Employees</h5>
+                    <h2>@ViewBag.TotalEmployees</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Departments -->
+        <div class="col-md-4">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body">
+                    <h5>Total Departments</h5>
+                    <h2>@ViewBag.TotalDepartments</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Salary -->
+        <div class="col-md-4">
+            <div class="card text-white bg-warning shadow">
+                <div class="card-body">
+                    <h5>Total Salary Expense</h5>
+                    <h2>₹@Convert.ToDecimal(ViewBag.TotalSalary).ToString("N2")</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-between mb-3">
+        <h4>Employee Records</h4>
+
+        <a asp-action="Create"
+           class="btn btn-primary">
+            + Add Employee
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Sr. No.</th>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Department</th>
+                <th>Salary</th>
+                <th>Joining Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @{
+                int serialNumber = 1;
+            }
+            @foreach (var employee in Model)
+            {
+                <tr>
+                    <td>@serialNumber</td>
+                    <td>@employee.Id</td>
+                    <td>@employee.FirstName</td>
+                    <td>@employee.LastName</td>
+                    <td>@employee.Email</td>
+                    <td>@employee.Phone</td>
+                    <td>@employee.Department</td>
+                    <td>@employee.Salary</td>
+                    <td>@employee.DateOfJoining.ToString("dd-MM-yyyy")</td>
+                    
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-id="@employee.Id"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@employee.Id"
+                           class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+                    </td>
+                    
+                </tr>
+                serialNumber++;
+            }
+        </tbody>
+
+    </table>
+
+</div>
